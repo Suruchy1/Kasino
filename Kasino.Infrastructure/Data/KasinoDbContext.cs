@@ -25,6 +25,7 @@ namespace Kasino.Infrastructure.Data
         public DbSet<SlotGame> SlotGames { get; set; }
         public DbSet<UserBonus> UserBonuses { get; set; }
         public DbSet<BonusUsage> BonusUsages { get; set; }
+        public DbSet<SlotMachineSetting> SlotMachineSettings { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -44,6 +45,7 @@ namespace Kasino.Infrastructure.Data
             modelBuilder.Entity<SlotGame>().HasKey(x => x.GameId);
             modelBuilder.Entity<UserBonus>().HasKey(x => x.UserBonusId);
             modelBuilder.Entity<BonusUsage>().HasKey(x => x.UsageId);
+            modelBuilder.Entity<SlotMachineSetting>().HasKey(x => x.SettingId);
 
             modelBuilder.Entity<User>()
                 .HasIndex(x => x.Email)
@@ -198,6 +200,22 @@ namespace Kasino.Infrastructure.Data
             modelBuilder.Entity<BonusUsage>()
                 .Property(x => x.AppliedValue)
                 .HasPrecision(18, 4);
+
+            modelBuilder.Entity<Bonus>()
+                .Property(x => x.WinProbability)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<SlotGame>()
+                .Property(x => x.SpinCost)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<SlotMachineSetting>()
+                .Property(x => x.SpinCost)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<SlotMachineSetting>()
+                .Property(x => x.NoBonusProbability)
+                .HasPrecision(18, 2);
         }
     }
 }
