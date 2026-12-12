@@ -121,6 +121,9 @@ namespace Kasino.Infrastructure.Migrations
                         .HasPrecision(18, 4)
                         .HasColumnType("decimal(18,4)");
 
+                    b.Property<decimal>("WinProbability")
+                        .HasColumnType("decimal(18,2)");
+
                     b.HasKey("BonusId");
 
                     b.ToTable("Bonuses");
@@ -257,6 +260,9 @@ namespace Kasino.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<decimal>("SpinCost")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
@@ -267,6 +273,25 @@ namespace Kasino.Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("SlotGames");
+                });
+
+            modelBuilder.Entity("Kasino.Domain.Entities.SlotMachineSetting", b =>
+                {
+                    b.Property<int>("SettingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SettingId"));
+
+                    b.Property<decimal>("NoBonusProbability")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("SpinCost")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("SettingId");
+
+                    b.ToTable("SlotMachineSettings");
                 });
 
             modelBuilder.Entity("Kasino.Domain.Entities.Sport", b =>
